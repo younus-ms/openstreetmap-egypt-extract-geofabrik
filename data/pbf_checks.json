@@ -1,0 +1,20 @@
+{
+ "nodes": 21546568,
+ "village": 1362,
+ "fuel": 609,
+ "worship": 1472,
+ "school": 547,
+ "aerodrome": 19,
+ "pharmacy": 851,
+ "hospital": 380,
+ "ways": 2436937,
+ "road_km": 455368.43,
+ "res_km": 213137.68,
+ "major_km": 77045.66,
+ "track_km": 39198.78,
+ "building_ways": 387062,
+ "canal_km": 15682.38,
+ "rail_km": 9935.79,
+ "mosque": 298,
+ "relations": 6912
+}

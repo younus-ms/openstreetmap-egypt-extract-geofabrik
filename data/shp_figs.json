@@ -1,0 +1,16 @@
+{
+ "roads_features": 1837177,
+ "roads_total_km": 446069.271,
+ "roads_residential_km": 213137.682,
+ "roads_track_km": 35557.15,
+ "roads_major_km": 77045.665,
+ "buildings": 389558,
+ "buildings_km2": 189.375,
+ "farmland_km2": 7687.726,
+ "military_km2": 6690.9,
+ "water_km2": 16710.232,
+ "railway_km": 7024.828,
+ "canal_km": 15682.38,
+ "places_total": 3064,
+ "places_village": 1362
+}

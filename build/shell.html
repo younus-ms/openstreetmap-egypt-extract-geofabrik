@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خرائط الشارع المفتوحة — مصر — OpenStreetMap Egypt extract</title>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#f8fafb; --surface3:#eef2f4;
+  --ink:#0e1b24; --ink2:#2c3d48; --muted:#586a76; --faint:#8494a0;
+  --line:#e3e9ed; --line2:#d3dce2;
+  --accent:#0b6b5f; --accent-ink:#08544a; --accent-soft:#e7f2ef; --accent-line:#bfdcd6;
+  --sim:#a9551a; --sim-soft:#fbf0e6; --sim-line:#ecd9c6;
+  --warn-bg:#fbfaf2; --warn-line:#e8dfc2; --warn-ink:#5b4d1d;
+  --danger:#8c2f39; --danger-soft:#f8eaea;
+  --c1:#0b6b5f; --c2:#1f4e79; --c3:#a9551a; --c4:#6b4c9a; --c5:#2b7a3d; --c6:#8c2f39; --c7:#0f6d8c; --c8:#7a6a1f;
+  --t1:11.5px; --t2:12.5px; --t3:13.5px; --t4:15px; --t5:17px; --t6:21px; --t7:27px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r1:8px; --r2:12px; --r3:999px;
+  --shadow:0 1px 2px rgba(14,27,36,.05);
+  --shadow2:0 10px 28px rgba(14,27,36,.13);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+  font-size:var(--t4);line-height:1.62;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+bdi{unicode-bidi:isolate}
+a{color:var(--accent-ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.topstack{position:sticky;top:0;z-index:30;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.top-in{max-width:1200px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:var(--s3);min-height:54px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;flex:1 1 320px;min-width:0}
+.brand h1{font-size:var(--t5);margin:0;font-weight:700;white-space:nowrap}
+.brand .sub{color:var(--muted);font-size:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:var(--s3);flex:0 0 auto;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:var(--surface);padding:5px 13px;font:inherit;font-size:var(--t2);cursor:pointer;color:var(--muted);min-height:30px}
+.seg button:hover{background:var(--surface3);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.deflang{font-size:var(--t1);color:var(--muted);display:flex;align-items:center;gap:6px}
+.deflang select{font:inherit;font-size:var(--t2);padding:3px 6px;border:1px solid var(--line2);border-radius:var(--r1);background:var(--surface);color:var(--ink)}
+nav#tabs{max-width:1200px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav#tabs::-webkit-scrollbar{display:none}
+nav#tabs button{border:0;background:transparent;font:inherit;font-size:var(--t2);color:var(--muted);padding:9px 13px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav#tabs button:hover{color:var(--ink);background:var(--surface2)}
+nav#tabs button[aria-current="true"]{color:var(--accent-ink);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:var(--s5) 18px 64px}
+h2.sec{font-size:var(--t6);margin:0 0 4px}
+p.lead{color:var(--muted);margin:0 0 var(--s5);font-size:var(--t3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4) var(--s4) var(--s3);margin:0 0 var(--s4);box-shadow:var(--shadow)}
+.card>h3{font-size:var(--t4);margin:0 0 var(--s1);font-weight:650}
+.card .cap{color:var(--muted);font-size:var(--t2);margin:0 0 var(--s3)}
+.grid{display:grid;gap:var(--s3)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3) var(--s3) 10px}
+.kpi .v{font-size:var(--t7);font-weight:700;line-height:1.15;letter-spacing:-.3px}
+.kpi .v small{font-size:var(--t2);font-weight:500;color:var(--muted);margin-inline-start:4px}
+.kpi .k{font-size:var(--t2);color:var(--muted);margin-top:2px}
+.kpi .note{font-size:var(--t1);color:var(--faint);margin-top:3px}
+details.explain{margin:var(--s3) 0 0;border:1px dashed var(--line2);border-radius:var(--r1);background:var(--surface2);padding:0 10px}
+details.explain>summary{cursor:pointer;font-size:var(--t2);color:var(--accent-ink);padding:6px 0;list-style:none;font-weight:600}
+details.explain>summary::-webkit-details-marker{display:none}
+details.explain>summary:before{content:"+";display:inline-block;width:14px;font-weight:700}
+details.explain[open]>summary:before{content:"–"}
+details.explain .ex-body{padding:0 0 10px;font-size:var(--t2);color:var(--ink2)}
+details.explain .ex-body p{margin:6px 0}
+.ex-l{display:inline-block;font-weight:700;color:var(--accent-ink);margin-inline-end:6px;font-size:var(--t1);text-transform:uppercase;letter-spacing:.4px}
+.controls{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:flex-end;margin:0 0 var(--s3)}
+.ctl{display:flex;flex-direction:column;gap:3px;font-size:var(--t1);color:var(--muted)}
+.ctl select,.ctl input{font:inherit;font-size:var(--t2);padding:5px 8px;border:1px solid var(--line2);border-radius:var(--r1);background:var(--surface);color:var(--ink);min-width:150px}
+.ctl input[type=number]{min-width:92px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s3)}
+.chip{border:1px solid var(--line2);background:var(--surface);border-radius:var(--r3);padding:3px 10px;font-size:var(--t2);cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:var(--t2)}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:var(--t1);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+tbody tr:hover{background:var(--surface2)}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.tbl-note{color:var(--faint);font-size:var(--t1);margin:6px 0 0}
+svg.chart{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
+svg.chart text{direction:ltr;unicode-bidi:isolate}
+svg.map{display:block;width:100%;height:auto;background:var(--surface2);border-radius:var(--r1);direction:ltr}
+svg.map text{direction:ltr;unicode-bidi:isolate}
+svg.map path.gov{stroke:#fff;stroke-width:.6;cursor:pointer;transition:fill .12s}
+svg.map path.gov:hover{stroke:#0e1b24;stroke-width:1.1}
+svg.map path.gov.sel{stroke:#0e1b24;stroke-width:1.4}
+.mapwrap{position:relative}
+.legend{display:flex;align-items:center;gap:8px;font-size:var(--t1);color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend .sw{width:22px;height:10px;border-radius:2px;display:inline-block}
+.tip{position:fixed;pointer-events:none;background:#0e1b24;color:#fff;font-size:var(--t2);padding:5px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:60;max-width:260px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s2);margin:0 0 var(--s3)}
+.fig{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r1);padding:8px 10px}
+.fig .fl{font-size:var(--t1);color:var(--muted);display:block}
+.fig .fv{font-size:var(--t5);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.fig .fv small{font-size:var(--t1);font-weight:500;color:var(--muted);margin-inline-start:3px}
+.fig .fn{font-size:var(--t1);color:var(--faint);display:block;margin-top:1px}
+.fx{background:#0e1b24;color:#e6eef2;border-radius:var(--r1);padding:10px 12px;font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:var(--t1);white-space:pre-wrap;direction:ltr;text-align:left;overflow-x:auto;margin:0 0 var(--s2)}
+.lbl{font-size:var(--t1);text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin:var(--s2) 0 3px;display:block}
+.as{font-size:var(--t2);color:var(--ink2);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r1);padding:8px 10px;margin:0 0 var(--s2)}
+.cn{font-size:var(--t3);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r1);padding:9px 11px}
+.cn b{color:var(--accent-ink)}
+.ana-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);margin:0 0 var(--s3);box-shadow:var(--shadow)}
+.ana-head{display:flex;gap:10px;align-items:baseline;margin:0 0 2px}
+.ana-n{background:var(--accent);color:#fff;font-size:var(--t1);font-weight:700;border-radius:var(--r3);padding:1px 9px;flex:0 0 auto}
+.ana-t{font-size:var(--t4);font-weight:650;margin:0}
+.ana-s{color:var(--muted);font-size:var(--t2);margin:0 0 var(--s3)}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4)}
+.secnav a{font-size:var(--t2);text-decoration:none;color:var(--accent-ink);border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r3);padding:3px 10px}
+.sechdr{font-size:var(--t5);font-weight:700;margin:var(--s5) 0 var(--s2);padding-bottom:6px;border-bottom:1px solid var(--line2);scroll-margin-top:120px}
+.sechdr .n{color:var(--faint);font-size:var(--t2);font-weight:600;margin-inline-start:6px}
+.simout{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s2);margin:var(--s2) 0}
+footer#foot{max-width:1200px;margin:0 auto;padding:0 18px 40px;color:var(--faint);font-size:var(--t1)}
+#toast{position:fixed;inset-inline-start:50%;bottom:24px;transform:translateX(-50%);background:#0e1b24;color:#fff;padding:8px 16px;border-radius:var(--r3);font-size:var(--t2);opacity:0;transition:opacity .2s;pointer-events:none;z-index:70}
+#toast.on{opacity:1}
+.btn{border:1px solid var(--line2);background:var(--surface);border-radius:var(--r1);padding:5px 11px;font:inherit;font-size:var(--t2);cursor:pointer;color:var(--ink)}
+.btn:hover{background:var(--surface3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-ink)}
+.rowline{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:var(--t2)}
+.tiny{font-size:var(--t1)}
+.flag{background:var(--danger-soft);border:1px solid #e7c9cc;color:var(--danger);border-radius:var(--r1);padding:8px 10px;font-size:var(--t2);margin:0 0 var(--s2)}
+.gap{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:var(--r1);padding:8px 10px;font-size:var(--t2);margin:0 0 var(--s2)}
+.pill{display:inline-block;border-radius:var(--r3);padding:1px 8px;font-size:var(--t1);background:var(--surface3);color:var(--muted)}
+@media print{.topstack{position:static}}
+</style>
+</head>
+<body>
+<div class="topstack" id="topstack">
+  <header class="top">
+    <div class="top-in">
+      <div class="brand"><h1 id="appTitle">خرائط الشارع المفتوحة — مصر</h1><span class="sub" id="appSub"></span></div>
+      <div class="tools">
+        <div class="seg" id="langSeg">
+          <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <label class="deflang"><span id="lblDefault">اللغة الافتراضية</span>
+          <select id="defLang" aria-label="default language">
+            <option value="ar">عربي</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <nav id="tabs" aria-label="screens"></nav>
+</div>
+<main id="view"></main>
+<footer id="foot"></footer>
+<div class="tip" id="tip"></div>
+<div id="toast"></div>
+<pre id="selftest-out" class="sr" aria-hidden="true"></pre>
+<script>/*__DATA__*/</script>
+<script>/*__APP__*/</script>
+<script>/*__ANA__*/</script>
+</body>
+</html>
