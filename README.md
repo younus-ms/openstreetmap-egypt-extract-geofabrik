@@ -1,4 +1,7 @@
 # خرائط الشارع المفتوحة — مصر — OpenStreetMap Egypt extract (Geofabrik)
+
+![لقطة من البرنامج / Screenshot](shots/01-overview-ar.png)
+
 ### تطبيق تحليل ومحاكاة أوفلاين من مستخرج OpenStreetMap لمصر — ملف HTML واحد
 
 ---
