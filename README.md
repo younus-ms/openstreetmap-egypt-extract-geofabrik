@@ -2,6 +2,9 @@
 
 ![لقطة من البرنامج / Screenshot](shots/01-overview-ar.png)
 
+**أسئلة يجيبها:** أين تتكدس الطرق والمباني؟ وأي المحافظات أكثر نقاط اهتمام؟
+**Questions it answers:** Where do roads and buildings cluster, and which governorates hold the most points of interest?
+
 ### تطبيق تحليل ومحاكاة أوفلاين من مستخرج OpenStreetMap لمصر — ملف HTML واحد
 
 ---
@@ -106,3 +109,19 @@ verify_compare.py           compares the independent figures with the rendered p
 LOG.md                      project log
 CODE-GUIDE.md               a part-by-part guide to the code
 ```
+
+## لينكس / Linux
+
+```bash
+bash run.sh
+# ثم افتح http://localhost:8000/OSM-Egypt.html في المتصفح
+```
+
+نفس الخطوات من شِل: السكربت يبدأ سيرفر محلي على المنفذ 8000 (غيّره بـ `PORT=9000 bash run.sh`).
+
+```bash
+bash run.sh
+# then open http://localhost:8000/OSM-Egypt.html in the browser
+```
+
+The same steps from a shell: the script starts a local server on port 8000 (change it with `PORT=9000 bash run.sh`).
